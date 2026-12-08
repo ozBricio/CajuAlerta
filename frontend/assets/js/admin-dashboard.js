@@ -162,6 +162,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.getElementById('btnCancelEdit').addEventListener('click', resetForm);
+
+    // Prévia do conteúdo com a formatação estilo WhatsApp
+    const contentField = document.getElementById('newsContent');
+    const contentPreview = document.getElementById('newsContentPreview');
+    if (contentField && contentPreview) {
+      const renderPreview = () => {
+        const texto = contentField.value.trim();
+        contentPreview.innerHTML = texto
+          ? window.formatarTextoDescricao(texto)
+          : '<span class="preview-empty">Nada digitado ainda.</span>';
+      };
+      contentField.addEventListener('input', renderPreview);
+      renderPreview();
+    }
   }
 
   function resetForm() {
@@ -177,9 +191,16 @@ document.addEventListener('DOMContentLoaded', () => {
     base64Images = [null, null, null];
     for(let i=1; i<=3; i++) {
       const p = document.getElementById('imagePreview'+i);
-      p.src = '';
+      p.removeAttribute('src');
       p.style.display = 'none';
+      const input = document.getElementById('newsImage' + i);
+      if (input) input.value = '';
     }
+
+    const contentField = document.getElementById('newsContent');
+    if (contentField) contentField.dispatchEvent(new Event('input'));
+    const msg = document.getElementById('newsMsg');
+    if (msg) msg.textContent = '';
   }
 
   async function loadNewsList() {
@@ -214,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <h4>${data.titulo} ${badgeAgendada} ${badgePrivada}</h4>
               <p>${dateStr} &bull; Fonte: ${data.fonteOficial ? 'Sistema' : (data.fonte || 'Externa')}</p>
             </div>
-            <button class="btn btn-edit-news" data-id="${doc.id}">Editar</button>
+            <button type="button" class="btn btn-edit-news" data-id="${doc.id}">Editar</button>
           </div>
         `;
       });
@@ -223,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const editBtns = container.querySelectorAll('.btn-edit-news');
       editBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
-          const docId = e.target.getAttribute('data-id');
+          const docId = e.currentTarget.getAttribute('data-id');
           window.editNews(docId);
         });
       });
@@ -237,17 +258,22 @@ document.addEventListener('DOMContentLoaded', () => {
   window.editNews = async function(id) {
     try {
       const doc = await window.dbNoticias.collection('noticias').doc(id).get();
-      if (!doc.exists) return;
+      if (!doc.exists) {
+        alert('Matéria não encontrada. Ela pode ter sido removida.');
+        return;
+      }
       const data = doc.data();
-      
+
+      // Preenche TODOS os campos de texto primeiro (nunca deixa em branco por causa de imagem)
       document.getElementById('editNewsId').value = id;
       document.getElementById('newsTitle').value = data.titulo || '';
       document.getElementById('newsSummary').value = data.resumo || '';
       document.getElementById('newsContent').value = data.conteudo || '';
       document.getElementById('newsFonte').value = data.fonte || '';
-      document.getElementById('newsFonteOficial').checked = data.fonteOficial || false;
-      document.getElementById('newsPrivada').checked = data.privada === true;
-      
+      document.getElementById('newsFonteOficial').checked = data.fonteOficial === true;
+      const privadaField = document.getElementById('newsPrivada');
+      if (privadaField) privadaField.checked = data.privada === true;
+
       if (document.getElementById('newsSchedule')) {
         if (data.dataPublicacao && data.dataPublicacao.toDate) {
           const d = data.dataPublicacao.toDate();
@@ -257,33 +283,41 @@ document.addEventListener('DOMContentLoaded', () => {
           document.getElementById('newsSchedule').value = '';
         }
       }
-      
-      // Carregar as imagens na visualização
-      base64Images = [null, null, null]; // Reset state just in case
+
+      // Carrega as imagens na visualização E guarda no estado para não perder ao salvar
+      base64Images = [null, null, null];
+      const imagens = Array.isArray(data.imagens) ? data.imagens : [];
       for (let i = 1; i <= 3; i++) {
         const p = document.getElementById('imagePreview' + i);
-        if (data.imagens && data.imagens[i-1]) {
-          p.src = data.imagens[i-1];
-          p.style.display = 'block';
-        } else if (i === 1 && data.imagemCapa) { // Fallback para modelo antigo
-          p.src = data.imagemCapa;
+        if (!p) continue;
+        const src = imagens[i-1] || (i === 1 ? (data.imagemCapa || null) : null);
+        if (src) {
+          base64Images[i-1] = src;
+          p.src = src;
           p.style.display = 'block';
         } else {
-          p.src = '';
+          p.removeAttribute('src');
           p.style.display = 'none';
         }
+        const input = document.getElementById('newsImage' + i);
+        if (input) input.value = '';
       }
-      
+
       document.getElementById('formTitle').textContent = 'Editando Matéria';
       document.getElementById('btnSubmitNews').textContent = 'Salvar Edição';
       document.getElementById('btnCancelEdit').classList.remove('d-none');
-      
+
+      // Atualiza a prévia do conteúdo
+      const contentField = document.getElementById('newsContent');
+      if (contentField) contentField.dispatchEvent(new Event('input'));
+
       // Volta pra aba
       document.getElementById('btnTabPost').click();
       window.scrollTo(0,0);
-      
+
     } catch (e) {
       console.error(e);
+      alert('Erro ao carregar a matéria para edição: ' + (e.message || e));
     }
   };
 

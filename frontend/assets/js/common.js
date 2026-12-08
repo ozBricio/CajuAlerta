@@ -9,6 +9,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.apiUrl = path => `${window.CAJU_API_BASE_URL || ''}${path}`;
 
+const cajuEscapeHtml = value => String(value).replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+
+const cajuFormatarInline = linha => cajuEscapeHtml(linha)
+  .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<strong>$2</strong>')
+  .replace(/(^|[\s(])_([^_\n]+?)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>')
+  .replace(/~([^~\n]+?)~/g, '<del>$1</del>');
+
+/**
+ * Formata apenas a linha (sem criar parágrafos/lista). Útil para títulos e resumos.
+ */
+window.formatarTextoInline = function (texto) {
+  if (texto === null || texto === undefined || texto === '') return '';
+  return cajuFormatarInline(String(texto));
+};
+
 /**
  * Formata textos escritos pelo usuário no estilo WhatsApp:
  *  - Tópicos: linhas que começam com "*", "-" ou "•" viram lista
@@ -20,13 +36,7 @@ window.apiUrl = path => `${window.CAJU_API_BASE_URL || ''}${path}`;
 window.formatarTextoDescricao = function (texto) {
   if (texto === null || texto === undefined || texto === '') return '';
 
-  const escapeHtml = value => String(value).replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
-
-  const formatarInline = linha => escapeHtml(linha)
-    .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<strong>$2</strong>')
-    .replace(/(^|[\s(])_([^_\n]+?)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>')
-    .replace(/~([^~\n]+?)~/g, '<del>$1</del>');
+  const formatarInline = cajuFormatarInline;
 
   const linhas = String(texto).replace(/\r\n/g, '\n').split('\n');
   const blocos = [];

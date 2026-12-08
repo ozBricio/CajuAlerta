@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="assets/css/common.css?v=10">
   <link rel="stylesheet" href="assets/css/animations.css?v=10">
   <link rel="stylesheet" href="assets/css/responsive.css?v=12">
-  <link rel="stylesheet" href="assets/css/painel-noticias.css?v=10">
+  <link rel="stylesheet" href="assets/css/painel-noticias.css?v=11">
 </head>
 <body class="bg-light-gray">
   <header class="site-header">
@@ -75,6 +75,13 @@
           <div class="admin-form-group">
             <label for="newsContent">Conteudo da Noticia</label>
             <textarea id="newsContent" class="admin-form-input" rows="10" required placeholder="Escreva o texto completo da noticia aqui..."></textarea>
+            <small class="admin-format-hint">
+              Formatação estilo WhatsApp: <strong>*texto*</strong> deixa em negrito. Comece uma linha com <strong>*</strong>, <strong>-</strong> ou <strong>•</strong> para criar tópicos.
+            </small>
+            <div class="news-content-preview">
+              <span class="preview-label">Prévia de como vai aparecer no portal:</span>
+              <div id="newsContentPreview" class="preview-body"><span class="preview-empty">Nada digitado ainda.</span></div>
+            </div>
           </div>
 
           <div class="admin-form-group bg-gray-box">
@@ -158,6 +165,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore-compat.js"></script>
   <script src="assets/js/firebase-config.js?v=10"></script>
-  <script src="assets/js/admin-dashboard.js?v=10"></script>
+  <script src="assets/js/common.js?v=23"></script>
+  <script src="assets/js/admin-dashboard.js?v=11"></script>
 </body>
 </html>

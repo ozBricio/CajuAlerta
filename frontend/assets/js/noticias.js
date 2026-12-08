@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="alerta-meta news-card-meta">
             ${date} &bull; Por ${escapeHtml(noticia.autorNome || 'Equipe Caju')}
           </div>
-          <p class="news-card-desc">${escapeHtml(noticia.resumo || 'Clique para ler a matéria completa.')}</p>
+          <p class="news-card-desc">${window.formatarTextoInline(noticia.resumo || 'Clique para ler a matéria completa.')}</p>
           <div class="alerta-footer news-card-footer">
             <a href="noticia-completa.html?id=${noticia.id}" class="read-more">Ler matéria completa &rarr;</a>
           </div>

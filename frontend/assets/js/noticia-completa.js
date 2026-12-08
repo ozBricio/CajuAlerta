@@ -63,11 +63,7 @@ async function loadNoticiaCompleta() {
       }
     }
 
-    const contentHtml = noticia.conteudo
-        .split('\n')
-        .filter(p => p.trim() !== '')
-        .map(p => `<p>${escapeHtml(p)}</p>`)
-        .join('');
+    const contentHtml = window.formatarTextoDescricao(noticia.conteudo || '');
 
     let imagesHtml = '';
     const imgs = noticia.imagens || (noticia.imagemCapa ? [noticia.imagemCapa] : []);
@@ -87,7 +83,7 @@ async function loadNoticiaCompleta() {
     if (contentEl) {
       contentEl.innerHTML = `
         ${imagesHtml}
-        ${noticia.resumo ? `<h2 class="full-news-summary">${escapeHtml(noticia.resumo)}</h2>` : ''}
+        ${noticia.resumo ? `<h2 class="full-news-summary">${window.formatarTextoInline(noticia.resumo)}</h2>` : ''}
         ${contentHtml}
       `;
     }

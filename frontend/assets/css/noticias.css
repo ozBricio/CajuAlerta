@@ -154,6 +154,11 @@
 .article-meta span { display: flex; align-items: center; gap: 8px; }
 .article-content { font-size: 1.15rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 60px; }
 .article-content p { margin-bottom: 24px; }
+.article-content ul { margin: 0 0 24px; padding-left: 26px; list-style: disc; }
+.article-content li { margin-bottom: 10px; }
+.article-content strong { color: var(--text-color); font-weight: 800; }
+.article-content em { font-style: italic; }
+.article-content del { text-decoration: line-through; opacity: 0.8; }
 .article-actions { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 30px; }
 @media (max-width: 768px) { .article-hero h1 { font-size: 2rem; } .article-actions { flex-direction: column; gap: 16px; align-items: stretch; text-align: center; } }
 
