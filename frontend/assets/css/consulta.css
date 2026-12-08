@@ -152,6 +152,30 @@
   color: var(--text-muted);
 }
 
+.report-summary #reportSummaryText {
+  color: var(--text-muted);
+}
+
+.report-summary #reportSummaryText p {
+  margin: 0 0 8px;
+}
+
+.report-summary #reportSummaryText p:last-child {
+  margin-bottom: 0;
+}
+
+.report-summary #reportSummaryText ul {
+  margin: 0 0 8px;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.report-summary #reportSummaryText li {
+  margin-bottom: 4px;
+}
+
+.report-summary #reportSummaryText strong { color: var(--text-main); }
+
 /* Ações */
 .result-actions {
   padding: 30px;

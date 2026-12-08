@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/cadastro.css">
   <link rel="stylesheet" href="assets/css/registrar.css?v=20">
-  <link rel="stylesheet" href="assets/css/perfil.css?v=20">
+  <link rel="stylesheet" href="assets/css/perfil.css?v=21">
   
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.4.0/firebase-app-compat.js"></script>
@@ -123,6 +123,10 @@
             <label for="inputMotivo">Motivo da Denúncia (Mínimo de 5 palavras)</label>
             <textarea id="inputMotivo" class="form-input" rows="4" placeholder="Descreva detalhadamente o que aconteceu..." required></textarea>
             <div class="field-error-msg d-none" id="err-motivo">⚠️ A descrição deve ter pelo menos 5 palavras.</div>
+            <small class="form-hint" style="display: block; margin-top: 8px; color: #6b7280; font-size: 0.85rem;">
+              Formatação estilo WhatsApp: <strong>*texto*</strong> ou <strong>**texto**</strong> deixa em negrito.
+              Comece uma linha com <strong>*</strong>, <strong>-</strong> ou <strong>•</strong> para criar tópicos.
+            </small>
           </div>
 
           <div class="legal-box" class="legal-box">
@@ -235,8 +239,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/common.js?v=20"></script>
-  <script src="assets/js/perfil.js?v=26"></script>
+  <script src="assets/js/common.js?v=21"></script>
+  <script src="assets/js/perfil.js?v=27"></script>
   
   
 

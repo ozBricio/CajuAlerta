@@ -131,6 +131,6 @@ function renderResult(value, type, result) {
     }
     
     document.getElementById('alertLevel').textContent = alertText;
-    document.getElementById('reportSummaryText').textContent = result.relatos[0] || `Há ${result.quantidade} relato(s) registrado(s) para esta consulta.`;
+    document.getElementById('reportSummaryText').innerHTML = result.relatos[0] ? window.formatarTextoDescricao(result.relatos[0]) : `Há ${result.quantidade} relato(s) registrado(s) para esta consulta.`;
   }
 }

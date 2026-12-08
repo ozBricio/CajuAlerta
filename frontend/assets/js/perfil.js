@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${d.status === 'ativa' ? 'Ativa' : 'Desativada'}
           </span>
         </div>
-        <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 15px;">${d.motivo}</p>
+        <div class="denuncia-motivo" style="color: #6b7280; font-size: 0.9rem; margin-bottom: 15px;">${window.formatarTextoDescricao(d.motivo)}</div>
         <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f3f4f6; padding-top: 15px;">
           <span style="font-size: 0.8rem; color: #9ca3af;">Registrado em ${d.dataDenuncia ? d.dataDenuncia.toDate().toLocaleDateString('pt-BR') : 'Data desconhecida'}</span>
           ${d.status === 'ativa' ? `<button style="padding: 6px 12px; font-size: 0.85rem; background: transparent; color: #ef4444; border: 1.5px solid #ef4444; border-radius: 6px; cursor: pointer; font-weight: 600;" onmouseover="this.style.background='#fef2f2'" onmouseout="this.style.background='transparent'" onclick="desativarDenuncia('${d.collection}', '${d.id}')">Desativar Ocorrência</button>` : ''}

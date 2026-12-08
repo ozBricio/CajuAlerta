@@ -205,6 +205,26 @@
   padding: 20px;
 }
 
+.denuncia-motivo p {
+  margin: 0 0 6px;
+}
+
+.denuncia-motivo p:last-child {
+  margin-bottom: 0;
+}
+
+.denuncia-motivo ul {
+  margin: 0 0 6px;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.denuncia-motivo li {
+  margin-bottom: 4px;
+}
+
+.denuncia-motivo strong { color: #374151; }
+
 /* Responsive */
 @media (max-width: 900px) {
   .dashboard-grid {

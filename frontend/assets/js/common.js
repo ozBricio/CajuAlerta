@@ -9,6 +9,69 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.apiUrl = path => `${window.CAJU_API_BASE_URL || ''}${path}`;
 
+/**
+ * Formata textos escritos pelo usuário no estilo WhatsApp:
+ *  - Tópicos: linhas que começam com "*", "-" ou "•" viram lista
+ *  - Negrito: **texto** ou *texto*
+ *  - Itálico: _texto_
+ *  - Riscado: ~texto~
+ * Retorna HTML seguro (o texto é escapado antes).
+ */
+window.formatarTextoDescricao = function (texto) {
+  if (texto === null || texto === undefined || texto === '') return '';
+
+  const escapeHtml = value => String(value).replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+
+  const formatarInline = linha => escapeHtml(linha)
+    .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<strong>$2</strong>')
+    .replace(/(^|[\s(])_([^_\n]+?)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>')
+    .replace(/~([^~\n]+?)~/g, '<del>$1</del>');
+
+  const linhas = String(texto).replace(/\r\n/g, '\n').split('\n');
+  const blocos = [];
+  let listaAtual = null;
+
+  linhas.forEach(linhaOriginal => {
+    const linha = linhaOriginal.trim();
+    const itemLista = linha.match(/^[*\-•]\s+(.*)$/);
+
+    if (itemLista) {
+      if (!listaAtual) {
+        listaAtual = [];
+        blocos.push({ tipo: 'lista', itens: listaAtual });
+      }
+      listaAtual.push(formatarInline(itemLista[1]));
+      return;
+    }
+
+    listaAtual = null;
+
+    if (linha === '') {
+      blocos.push({ tipo: 'espaco' });
+      return;
+    }
+
+    blocos.push({ tipo: 'texto', html: formatarInline(linha) });
+  });
+
+  const blocosFiltrados = blocos.filter((bloco, indice) => {
+    if (bloco.tipo !== 'espaco') return true;
+    const anterior = blocos[indice - 1];
+    const proximo = blocos[indice + 1];
+    if (!anterior || !proximo) return false;
+    if (anterior.tipo === 'lista' || proximo.tipo === 'lista') return false;
+    if (anterior.tipo === 'espaco') return false;
+    return true;
+  });
+
+  return blocosFiltrados.map(bloco => {
+    if (bloco.tipo === 'lista') return `<ul>${bloco.itens.map(item => `<li>${item}</li>`).join('')}</ul>`;
+    if (bloco.tipo === 'espaco') return '<br>';
+    return `<p>${bloco.html}</p>`;
+  }).join('');
+};
+
 async function initPlatformAccess() {
   const navList = document.querySelector('.nav-list');
   if (!navList) return;
