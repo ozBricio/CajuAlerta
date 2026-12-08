@@ -34,7 +34,15 @@ window.formatarTextoDescricao = function (texto) {
 
   linhas.forEach(linhaOriginal => {
     const linha = linhaOriginal.trim();
-    const itemLista = linha.match(/^[*\-•]\s+(.*)$/);
+
+    // Tópicos: "- item" / "• item" sempre; "* item" só quando NÃO parece negrito (*texto*)
+    let itemLista = linha.match(/^[-•]\s+(.*)$/);
+    if (!itemLista) {
+      const itemAsterisco = linha.match(/^\*\s+(.*)$/);
+      if (itemAsterisco && !itemAsterisco[1].trim().endsWith('*')) {
+        itemLista = itemAsterisco;
+      }
+    }
 
     if (itemLista) {
       if (!listaAtual) {

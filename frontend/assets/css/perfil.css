@@ -225,6 +225,39 @@
 
 .denuncia-motivo strong { color: #374151; }
 
+.motivo-preview-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+}
+
+.motivo-preview-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.motivo-preview {
+  color: #374151;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.motivo-preview p { margin: 0 0 6px; }
+.motivo-preview p:last-child { margin-bottom: 0; }
+.motivo-preview ul {
+  margin: 0 0 6px;
+  padding-left: 22px;
+  list-style: disc;
+}
+.motivo-preview li { margin-bottom: 4px; }
+
 /* Responsive */
 @media (max-width: 900px) {
   .dashboard-grid {

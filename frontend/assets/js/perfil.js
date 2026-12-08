@@ -211,6 +211,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const errorBox = document.getElementById('errorBox');
   const successBox = document.getElementById('successBox');
 
+  // Prévia em tempo real da descrição com formatação estilo WhatsApp
+  const motivoPreview = document.getElementById('motivoPreview');
+  if (inputMotivo && motivoPreview) {
+    const atualizarPreview = () => {
+      const texto = inputMotivo.value.trim();
+      motivoPreview.innerHTML = texto
+        ? window.formatarTextoDescricao(texto)
+        : '<span style="color: #9ca3af;">Nada digitado ainda.</span>';
+    };
+    inputMotivo.addEventListener('input', atualizarPreview);
+    atualizarPreview();
+  }
+
   // Máscara e mudança dinâmica de label
   tipoSelect.addEventListener('change', (e) => {
     groupAlvo.classList.remove('d-none');
